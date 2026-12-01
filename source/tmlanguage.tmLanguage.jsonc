@@ -44,6 +44,7 @@
 			"endCaptures"		: { "0": { "name": "punctuation.definition.object.end.tmlanguage"		} },
 
 			"patterns": [
+				{ "include": "#regex_pair"	},
 				{ "include": "#object_key"	},
 				{ "include": "#comments"		},
 
@@ -78,6 +79,57 @@
 				"2": { "patterns": [{ "include": "#string_escape" }]											},
 				"3": { "name": "punctuation.support.type.property-name.end.tmlanguage"		},
 			},
+		},
+
+		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+		/* —— regex_pair ———————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"regex_pair": {
+			"name": "meta.structure.object.regex-pair.tmlanguage",
+
+			"begin"	: "(\")(match|begin|end|while)(\")",
+			"end"		: "(,)|(?=[}])",
+
+			"beginCaptures": {
+				"1": { "name": "punctuation.support.type.property-name.regex.begin.tmlanguage"	},
+				"2": { "name": "string.tmlanguage support.type.property-name.regex.tmlanguage"	},
+				"3": { "name": "punctuation.support.type.property-name.end.regex.tmlanguage"		},
+			},
+
+			"endCaptures": { "1": { "name": "punctuation.separator.object.pair.tmlanguage" } },
+
+			"patterns": [
+				{ "include": "#comments" },
+				{
+					"name": "meta.structure.object.value.regex.tmlanguage",
+
+					"begin"	: ":",
+					"end"		: "(?=,|})",
+
+					"beginCaptures": { "0": { "name": "punctuation.separator.object.key-value.tmlanguage" } },
+
+					"patterns": [
+						{ "include": "#comments"			},
+						{ "include": "#regex_string"	},
+						{ "name": "invalid.illegal.expected-object-separator.tmlanguage", "match": "[^\\s,}]" }
+					]
+				},
+				{ "name": "invalid.illegal.expected-object-separator.tmlanguage", "match": "[^\\s,}]" }
+			]
+		},
+
+		/* —— regex_string —————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"regex_string": {
+			"name": "string.quoted.double.regex.tmlanguage",
+
+			"begin"	: "\"",
+			"end"		: "\"",
+
+			"beginCaptures"	: { "0": { "name": "punctuation.definition.string.begin.regex.tmlanguage"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.definition.string.end.regex.tmlanguage"		} },
+
+			"patterns": [{ "include": "#string_escape" }]
 		},
 
 		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
