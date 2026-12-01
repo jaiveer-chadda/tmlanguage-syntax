@@ -9,8 +9,8 @@
 
 	"name": "TextMate Grammar",
 
-	"scopeName": "source.tmlangauge",
-	"fileTypes": [ "tmLangauge.json" ],
+	"scopeName": "source.tmlanguage",
+	"fileTypes": [ "tmLanguage.json" ],
 
 	"patterns": [{ "include": "#value" }],
 
@@ -35,48 +35,48 @@
 		/* —— object ———————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"object": {
-			"name": "meta.structure.object.tmlangauge",
+			"name": "meta.structure.object.tmlanguage",
 
 			"begin"	: "\\{",
 			"end"		: "\\}",
 
-			"beginCaptures"	: { "0": { "name": "punctuation.definition.object.begin.tmlangauge"	} },
-			"endCaptures"		: { "0": { "name": "punctuation.definition.object.end.tmlangauge"		} },
+			"beginCaptures"	: { "0": { "name": "punctuation.definition.object.begin.tmlanguage"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.definition.object.end.tmlanguage"		} },
 
 			"patterns": [
 				{ "include": "#object_key"	},
 				{ "include": "#comments"		},
 
 				{
-					"name": "meta.structure.object.value.tmlangauge",
+					"name": "meta.structure.object.value.tmlanguage",
 
 					"begin"	: ":",
 					"end"		: "(,)|(?=[}])",
 
-					"beginCaptures": { "0": { "name": "punctuation.separator.object.key-value.tmlangauge"	} },
-					"endCaptures"  : { "1": { "name": "punctuation.separator.object.pair.tmlangauge"			} },
+					"beginCaptures": { "0": { "name": "punctuation.separator.object.key-value.tmlanguage"	} },
+					"endCaptures"  : { "1": { "name": "punctuation.separator.object.pair.tmlanguage"			} },
 
 					"patterns": [
 						{ "include": "#value" },
-						{ "name": "invalid.illegal.expected-object-separator.tmlangauge", "match": "[^\\s,]" }
+						{ "name": "invalid.illegal.expected-object-separator.tmlanguage", "match": "[^\\s,]" }
 					]
 				},
 
-				{ "name": "invalid.illegal.expected-object-separator.tmlangauge", "match": "[^\\s}]" }
+				{ "name": "invalid.illegal.expected-object-separator.tmlanguage", "match": "[^\\s}]" }
 			]
 		},
 
 		/* —— object_key ———————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"object_key": {
-			"name": "string.tmlangauge support.type.property-name.tmlangauge",
+			"name": "string.tmlanguage support.type.property-name.tmlanguage",
 
 			"match": "(\")((?:\\\\\"|[^\"])*)(\")",
 
 			"captures": {
-				"1": { "name": "punctuation.support.type.property-name.begin.tmlangauge"	},
+				"1": { "name": "punctuation.support.type.property-name.begin.tmlanguage"	},
 				"2": { "patterns": [{ "include": "#string_escape" }]											},
-				"3": { "name": "punctuation.support.type.property-name.end.tmlangauge"		},
+				"3": { "name": "punctuation.support.type.property-name.end.tmlanguage"		},
 			},
 		},
 
@@ -84,45 +84,45 @@
 		/* —— array ————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"array": {
-			"name": "meta.structure.array.tmlangauge",
+			"name": "meta.structure.array.tmlanguage",
 
 			"begin"	: "\\[",
 			"end"		: "\\]",
 
-			"beginCaptures"	: { "0": { "name": "punctuation.definition.array.begin.tmlangauge"	} },
-			"endCaptures"		: { "0": { "name": "punctuation.definition.array.end.tmlangauge"		} },
+			"beginCaptures"	: { "0": { "name": "punctuation.definition.array.begin.tmlanguage"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.definition.array.end.tmlanguage"		} },
 
 			"patterns": [
 				{ "include": "#value" },
-				{ "name": "punctuation.separator.array.tmlangauge"							, "match": ","					},
-				{ "name": "invalid.illegal.expected-array-separator.tmlangauge"	, "match": "[^\\s\\]]"	},
+				{ "name": "punctuation.separator.array.tmlanguage"							, "match": ","					},
+				{ "name": "invalid.illegal.expected-array-separator.tmlanguage"	, "match": "[^\\s\\]]"	},
 			]
 		},
 
 		/* —— constant —————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"constant": {
-			"name": "constant.language.$0.tmlangauge",
+			"name": "constant.language.$0.tmlanguage",
 			"match": "\\b(?:true|false|null)\\b"
 		},
 
 		/* —— number ———————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"number": {
-			"name": "constant.numeric.tmlangauge",
+			"name": "constant.numeric.tmlanguage",
 			"match": "-?(?:0|[1-9]\\d*)(?:(?:[.]\\d+)?(?:[eE][+-]?\\d+)?)?"
 		},
 
 		/* —— string ———————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"string": {
-			"name": "string.quoted.double.tmlangauge",
+			"name": "string.quoted.double.tmlanguage",
 
 			"begin"	: "\"",
 			"end"		: "\"",
 
-			"beginCaptures"	: { "0": { "name": "punctuation.definition.string.begin.tmlangauge"	} },
-			"endCaptures"		: { "0": { "name": "punctuation.definition.string.end.tmlangauge"		} },
+			"beginCaptures"	: { "0": { "name": "punctuation.definition.string.begin.tmlanguage"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.definition.string.end.tmlanguage"		} },
 
 			"patterns": [{ "include": "#string_escape" }]
 		},
@@ -132,11 +132,11 @@
 		"string_escape": {
 			"patterns": [
 				{
-					"name": "constant.character.escape.tmlangauge",
+					"name": "constant.character.escape.tmlanguage",
 					"match": "\\\\(?:[\"\\\\/bfnrt]|u\\h{4})",
 				},
 				{
-					"name": "invalid.illegal.unrecognized-string-escape.tmlangauge",
+					"name": "invalid.illegal.unrecognized-string-escape.tmlanguage",
 					"match": "\\\\."
 				}
 			]
@@ -148,29 +148,29 @@
 		"comments": {
 			"patterns": [
 				{
-					"name": "comment.block.documentation.tmlangauge",
+					"name": "comment.block.documentation.tmlanguage",
 
 					"begin"	: "/[*][*](?!/)",
 					"end"		: "[*]/",
 
-					"beginCaptures"	: { "0": { "name": "punctuation.definition.comment.begin.documentation.tmlangauge"	} },
-					"endCaptures"		: { "0": { "name": "punctuation.definition.comment.end.documentation.tmlangauge"		} }
+					"beginCaptures"	: { "0": { "name": "punctuation.definition.comment.begin.documentation.tmlanguage"	} },
+					"endCaptures"		: { "0": { "name": "punctuation.definition.comment.end.documentation.tmlanguage"		} }
 				},
 
 				{
-					"name": "comment.block.tmlangauge",
+					"name": "comment.block.tmlanguage",
 
 					"begin"	: "/[*]",
 					"end"		: "[*]/",
 
-					"beginCaptures"	: { "0": { "name": "punctuation.definition.comment.begin.tmlangauge"	} },
-					"endCaptures"		: { "0": { "name": "punctuation.definition.comment.end.tmlangauge"		} }
+					"beginCaptures"	: { "0": { "name": "punctuation.definition.comment.begin.tmlanguage"	} },
+					"endCaptures"		: { "0": { "name": "punctuation.definition.comment.end.tmlanguage"		} }
 				},
 
 				{
 					"name": "comment.line.double-slash.js",
 					"match": "(//).*$\n?",
-					"captures": { "1": { "name": "punctuation.definition.comment.tmlangauge" } },
+					"captures": { "1": { "name": "punctuation.definition.comment.tmlanguage" } },
 				}
 			]
 		},

@@ -21,7 +21,7 @@
 
     "grammars": [{
       "language"	: "tmlanguage",
-      "scopeName"	: "source.tmlangauge",
+      "scopeName"	: "source.tmlanguage",
 
       "path": "./build/tmlanguage.tmLanguage.json",
 			"[unused] balancedBracketScopes"   : [ "*" ],
