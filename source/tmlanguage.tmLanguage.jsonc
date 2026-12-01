@@ -1,0 +1,32 @@
+{
+	"_$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+
+	"name"			: "tmlanguage",
+	"scopeName"	: "source.tmlangauge",
+	"fileTypes"	: [ "tmLangauge.json" ],
+
+	/* ——————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+	"patterns": [
+		{ "include": "#keywords"	},
+		{ "include": "#strings"		},
+	],
+
+	/* ——————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+	"repository": {
+
+		"keywords": {
+			"patterns": [{ "name": "keyword.control.tmlanguage", "match": "\\b(if|while|for|return)\\b" }]
+		},
+
+		"strings": {
+			"name": "string.quoted.double.tmlanguage",
+			"begin": "\"", "end": "\"",
+
+			"patterns": [{ "name": "constant.character.escape.tmlanguage", "match": "\\\\." }]
+		}
+
+	}
+
+}

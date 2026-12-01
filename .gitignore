@@ -1,0 +1,27 @@
+# tmlanguage-syntax/.gitignore
+
+# ——————————————————————————————————————————— #
+
+# Project Files
+
+build/
+tests/
+
+.vscode/
+.vscodeignore
+.editorconfig
+package-lock.json
+
+# ——————————————————————————————————————————— #
+
+# System Files
+.DS_Store
+Icon?
+
+# ——————————————————————————————————————————— #
+
+# Other
+archive/
+~$*
+*_temp*
+*.tmp
