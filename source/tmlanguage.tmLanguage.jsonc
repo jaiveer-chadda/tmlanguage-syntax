@@ -1,32 +1,184 @@
+// tmlanguage.tmLanguage.jsonc
+// ~/Desktop/CS/VS_Code/grammars/tmlanguage-syntax/source/tmlanguage.tmLanguage.jsonc
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
 {
+	// the schema for this file is the following schema, with comments & trailing commas enabled
 	"_$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 
-	"name"			: "tmlanguage",
-	"scopeName"	: "source.tmlangauge",
-	"fileTypes"	: [ "tmLangauge.json" ],
+	"name": "TextMate Grammar",
 
-	/* ——————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+	"scopeName": "source.tmlangauge",
+	"fileTypes": [ "tmLangauge.json" ],
 
-	"patterns": [
-		{ "include": "#keywords"	},
-		{ "include": "#strings"		},
-	],
+	"patterns": [{ "include": "#value" }],
 
 	/* ——————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 	"repository": {
 
-		"keywords": {
-			"patterns": [{ "name": "keyword.control.tmlanguage", "match": "\\b(if|while|for|return)\\b" }]
+		/* —— value ————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"value": {
+			"patterns": [
+				{ "include": "#constant"	},
+				{ "include": "#number"		},
+				{ "include": "#string"		},
+				{ "include": "#array"			},
+				{ "include": "#object"		},
+				{ "include": "#comments"	}
+			]
 		},
 
-		"strings": {
-			"name": "string.quoted.double.tmlanguage",
-			"begin": "\"", "end": "\"",
+		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+		/* —— object ———————————————————————————————————————————————————————————————————————————————————————————————— */
 
-			"patterns": [{ "name": "constant.character.escape.tmlanguage", "match": "\\\\." }]
-		}
+		"object": {
+			"name": "meta.structure.object.tmlangauge",
 
+			"begin"	: "\\{",
+			"end"		: "\\}",
+
+			"beginCaptures"	: { "0": { "name": "punctuation.definition.object.begin.tmlangauge"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.definition.object.end.tmlangauge"		} },
+
+			"patterns": [
+				{ "include": "#object_key"	}, // the JSON object key
+				{ "include": "#comments"		},
+
+				{
+					"name": "meta.structure.object.value.tmlangauge",
+
+					"begin"	: ":",
+					"end"		: "(,)|(?=[}])",
+
+					"beginCaptures": { "0": { "name": "punctuation.separator.object.key-value.tmlangauge"	} },
+					"endCaptures"  : { "1": { "name": "punctuation.separator.object.pair.tmlangauge"			} },
+
+					"patterns": [
+						{ "include": "#value" }, // the JSON object value
+						{ "name": "invalid.illegal.expected-object-separator.tmlangauge", "match": "[^\\s,]" }
+					]
+				},
+
+				{ "name": "invalid.illegal.expected-object-separator.tmlangauge", "match": "[^\\s}]" }
+			]
+		},
+
+		/* —— object_key ———————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"object_key": {
+			"name": "string.tmlangauge support.type.property-name.tmlangauge",
+
+			"begin"	: "\"",
+			"end"		: "\"",
+
+			"beginCaptures"	: { "0": { "name": "punctuation.support.type.property-name.begin.tmlangauge"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.support.type.property-name.end.tmlangauge"		} },
+
+			"patterns": [{ "include": "#string_escape" }]
+		},
+
+		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+		/* —— array ————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"array": {
+			"name": "meta.structure.array.tmlangauge",
+
+			"begin"	: "\\[",
+			"end"		: "\\]",
+
+			"beginCaptures"	: { "0": { "name": "punctuation.definition.array.begin.tmlangauge"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.definition.array.end.tmlangauge"		} },
+
+			"patterns": [
+				{ "include": "#value" },
+				{ "name": "punctuation.separator.array.tmlangauge"							, "match": ","					},
+				{ "name": "invalid.illegal.expected-array-separator.tmlangauge"	, "match": "[^\\s\\]]"	},
+			]
+		},
+
+		/* —— constant —————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"constant": {
+			"name": "constant.language.$0.tmlangauge",
+			"match": "\\b(?:true|false|null)\\b"
+		},
+
+		/* —— number ———————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"number": {
+			"name": "constant.numeric.tmlangauge",
+			"match": "-?(?:0|[1-9]\\d*)(?:(?:[.]\\d+)?(?:[eE][+-]?\\d+)?)?"
+		},
+
+		/* —— string ———————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"string": {
+			"name": "string.quoted.double.tmlangauge",
+
+			"begin"	: "\"",
+			"end"		: "\"",
+
+			"beginCaptures"	: { "0": { "name": "punctuation.definition.string.begin.tmlangauge"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.definition.string.end.tmlangauge"		} },
+
+			"patterns": [{ "include": "#string_escape" }]
+		},
+
+		/* —— string_escape ————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"string_escape": {
+			"patterns": [
+				{
+					"name": "constant.character.escape.tmlangauge",
+					"match": "\\\\(?:[\"\\\\/bfnrt]|u\\h{4})",
+				},
+				{
+					"name": "invalid.illegal.unrecognized-string-escape.tmlangauge",
+					"match": "\\\\."
+				}
+			]
+		},
+
+		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+		/* —— comments —————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.block.documentation.tmlangauge",
+
+					"begin"	: "/[*][*](?!/)",
+					"end"		: "[*]/",
+
+					"beginCaptures"	: { "0": { "name": "punctuation.definition.comment.begin.documentation.tmlangauge"	} },
+					"endCaptures"		: { "0": { "name": "punctuation.definition.comment.end.documentation.tmlangauge"		} }
+				},
+
+				{
+					"name": "comment.block.tmlangauge",
+
+					"begin"	: "/[*]",
+					"end"		: "[*]/",
+
+					"beginCaptures"	: { "0": { "name": "punctuation.definition.comment.begin.tmlangauge"	} },
+					"endCaptures"		: { "0": { "name": "punctuation.definition.comment.end.tmlangauge"		} }
+				},
+
+				{
+					"name": "comment.line.double-slash.js",
+					"match": "(//).*$\n?",
+					"captures": { "1": { "name": "punctuation.definition.comment.tmlangauge" } },
+				}
+			]
+		},
+
+		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 	}
+ } 
 
-}
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+// spell:ignore bfnrt

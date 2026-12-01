@@ -1,33 +1,47 @@
 {
+	/* —— comments ——————————————————————————————————————————————————————————————————————————————————————————————————— */
+
 	"comments": {
-		"lineComment": { "comment": "//", "noIndent": false },
-		"blockComment": [ "/*", "*/", ]
+		"lineComment"	: { "comment": "//", "noIndent": false },
+		"blockComment": [ "/*", "*/" ]
 	},
 
-	// symbols used as brackets
+	/* —— brackets ——————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+	// defines the bracket symbols that increase or decrease the indentation
+	// when bracket pair colourisation is enabled and `colorizedBracketPairs` is not defined,
+	//	this also defines the bracket pairs that are colourised by their nesting level
 	"brackets": [
 		[ "{", "}" ],
 		[ "[", "]" ],
 		[ "(", ")" ],
 	],
 
+	/* —— colorizedBracketPairs —————————————————————————————————————————————————————————————————————————————————————— */
+
+	// defines the bracket pairs that are colourised by their nesting level if bracket pair colourisation is enabled
+	//	any brackets included here that are not included in brackets will be automatically included in brackets
 	"colorizedBracketPairs": [
 		[ "{", "}" ],
 		[ "[", "]" ],
 		[ "(", ")" ],
 	],
 
+	/* —— autoClosingPairs ——————————————————————————————————————————————————————————————————————————————————————————— */
+
 	// defines the bracket pairs - when a opening bracket is entered, the closing bracket is inserted automatically
 	"autoClosingPairs": [
-		[ "{"	, "}"	],
-		[ "["	, "]"	],
-		[ "("	, ")"	],
-		[ "\"","\"" ],
-		[ "'"	, "'"	],
-		[ "`"	, "`"	],
+		{ "open": "{", "close": "}"													},
+		{ "open": "[", "close": "]"													},
+		{ "open": "(", "close": ")"													},
+		{ "open": "'", "close": "'"													},
+		{ "open":"\"", "close":"\"", "notIn": [ "comment" ]	},
+		{ "open": "`", "close": "`", "notIn": [ "comment" ]	},
 	],
 
-	// symbols that can be used to surround a selection
+	/* —— surroundingPairs ——————————————————————————————————————————————————————————————————————————————————————————— */
+
+	// defines the bracket pairs that can be used to surround a selected string
 	"surroundingPairs": [
 		[ "{"	, "}"	],
 		[ "["	, "]"	],
@@ -37,4 +51,84 @@
 		[ "`"	, "`"	],
 	],
 
+	/* —— wordPattern ———————————————————————————————————————————————————————————————————————————————————————————————— */
+
+	// "wordPattern": "",
+
+	/* —— indentationRules ——————————————————————————————————————————————————————————————————————————————————————————— */
+
+	// the language's indentation settings
+	"indentationRules": {
+		/*
+		(
+			\\{+
+			(?=
+				(
+					(
+						\\\\.
+						|
+						[^\"\\\\]
+					)*
+					\"
+					(
+						\\\\.
+						|
+						[^\"\\\\]
+					)*
+					\"
+				)*
+				[^\"}]*
+			)$
+		)
+		|
+		(
+			\\[+
+			(?=
+				(
+					(
+						\\\\.
+						|
+						[^\"\\\\]
+					)*
+					\"
+					(
+						\\\\.
+						|
+						[^\"\\\\]
+					)*
+					\"
+				)*
+				[^\"\\]]*
+			)$
+		)
+		*/
+		"increaseIndentPattern":
+			"({+(?=((\\\\.|[^\"\\\\])*\"(\\\\.|[^\"\\\\])*\")*[^\"}]*)$)|(\\[+(?=((\\\\.|[^\"\\\\])*\"(\\\\.|[^\"\\\\])*\")*[^\"\\]]*)$)",
+		"decreaseIndentPattern": "^\\s*[}\\]],?\\s*$",
+
+		// "indentNextLinePattern": ""
+		// "unIndentedLinePattern": ""
+	},
+
+	/* —— folding ———————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+	// language specific folding markers such as `#region` and `#endregion`
+	//	the start and end regexes will be tested against the contents of all lines and must be designed efficiently
+	"folding": {
+		"markers": {
+			"start"	: "^\\s*//\\s*#?region\\b",
+			"end"		: "^\\s*//\\s*#?endregion\\b"
+		}
+	},
+
+	/* —— onEnterRules ——————————————————————————————————————————————————————————————————————————————————————————————— */
+
+	"onEnterRules": [{
+		"beforeText": "^\\s*//\\s*\\S|\\s//\\s+\\S",
+		"afterText"	: "^(?!\\s*$)",
+
+		"action": { "appendText": "// ", "indent": "none" }
+	}],
+
+	/* ——————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 }
