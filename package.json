@@ -10,8 +10,10 @@
   "contributes": {
 
 		"languages": [{
+			"comment": "note that the first alias here is used as the language's primary name (the one shown on the bottom right)",
+
       "id"						:		"tmlanguage",
-      "aliases"				: [ "tmlanguage", "tmLanguage", "TextMate Grammar", "TextMate Language" ],
+      "aliases"				: [ "TextMate Grammar", "tmlanguage", "tmLanguage", "TextMate Language" ],
       "extensions"		: [ "tmlanguage.json", "tmlanguage.jsonc" ],
 			"filenames"			: [ "tmlanguage.json", "tmlanguage.jsonc" ],
       "configuration"	: "./source/language-configuration.json"

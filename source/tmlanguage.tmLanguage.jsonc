@@ -44,7 +44,7 @@
 			"endCaptures"		: { "0": { "name": "punctuation.definition.object.end.tmlangauge"		} },
 
 			"patterns": [
-				{ "include": "#object_key"	}, // the JSON object key
+				{ "include": "#object_key"	},
 				{ "include": "#comments"		},
 
 				{
@@ -57,7 +57,7 @@
 					"endCaptures"  : { "1": { "name": "punctuation.separator.object.pair.tmlangauge"			} },
 
 					"patterns": [
-						{ "include": "#value" }, // the JSON object value
+						{ "include": "#value" },
 						{ "name": "invalid.illegal.expected-object-separator.tmlangauge", "match": "[^\\s,]" }
 					]
 				},
@@ -71,13 +71,13 @@
 		"object_key": {
 			"name": "string.tmlangauge support.type.property-name.tmlangauge",
 
-			"begin"	: "\"",
-			"end"		: "\"",
+			"match": "(\")((?:\\\\\"|[^\"])*)(\")",
 
-			"beginCaptures"	: { "0": { "name": "punctuation.support.type.property-name.begin.tmlangauge"	} },
-			"endCaptures"		: { "0": { "name": "punctuation.support.type.property-name.end.tmlangauge"		} },
-
-			"patterns": [{ "include": "#string_escape" }]
+			"captures": {
+				"1": { "name": "punctuation.support.type.property-name.begin.tmlangauge"	},
+				"2": { "patterns": [{ "include": "#string_escape" }]											},
+				"3": { "name": "punctuation.support.type.property-name.end.tmlangauge"		},
+			},
 		},
 
 		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
