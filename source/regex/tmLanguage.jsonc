@@ -32,6 +32,7 @@
 
 				{ "include": "#group"				},
 
+				{ "include": "#stray_brace"	},
 				{ "include": "#json_escape"	}, // should be last
 			]
 		},
@@ -47,9 +48,11 @@
 
 		"json_escape": {
 			"patterns": [
-				{ "name": "constant.character.escape.json.tmregex"							, "match": "\\\\[\"/bfnrt\\\\]"		},
-				{ "name": "constant.character.escape.json.unicode.tmregex"			, "match": "\\\\u\\h{4}"					},
-				{ "name": "invalid.illegal.unrecognized-escape.json.tmlanguage"	, "match": "\\\\[^\"\\\\/bfnrt]"	},
+				// this is just a generic escape - it allows for the escaping of regex syntax (e.g. brackets)
+				{ "name": "constant.character.escape.json.double.tmregex"				, "match": "\\\\{2}(\\\\[\"/bfnrt\\\\]|.)"	},
+				{ "name": "constant.character.escape.json.tmregex"							, "match": "\\\\[\"/bfnrt\\\\]"							},
+				{ "name": "constant.character.escape.json.unicode.tmregex"			, "match": "\\\\u\\h{4}"										},
+				{ "name": "invalid.illegal.unrecognized-escape.json.tmlanguage"	, "match": "\\\\[^\"\\\\/bfnrt]"						},
 			] 
 		},
 
@@ -60,8 +63,6 @@
 				{ "name": "constant.character.escape.hexadecimal.tmregex"	, "match": "\\\\{2}x[{](?:\\h{1,7}|[0-7]\\h{1,7})[}]"				}, // \x{7HHHHHHH}
 				{ "name": "constant.character.escape.octal.tmregex"				, "match": "\\\\{2}o[{](?:[0-7]{1,10}|[01][0-7]{1,10})[}]"	}, // \o{17777777777}
 				{ "name": "constant.character.escape.unicode.tmregex"			, "match": "\\\\{2}u\\h{1,4}"																}, // \uHHHH
-				// this is just a generic escape - it allows for the escaping of regex syntax (e.g. brackets)
-				{ "name": "constant.character.escape.json.double.tmregex"	, "match": "\\\\{2}(\\\\[\"/bfnrt\\\\]|.)"									},
 			]
 		},
 
@@ -113,6 +114,8 @@
 				},
 			]
 		},
+
+		"stray_brace": { "name": "constant.character.string.tmregex", "match": "[{}]" },
 
 		/* —— set ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 
