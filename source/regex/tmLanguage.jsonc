@@ -30,6 +30,7 @@
 
 				{ "include": "#alternation"	},
 
+				{ "include": "#comment"			},
 				{ "include": "#group"				},
 
 				{ "include": "#stray_brace"	},
@@ -185,6 +186,23 @@
 
 				{ "name": "support.other.anchor.boundary.text.tmregex"					, "match": "\\\\{2}y"			},
 				{ "name": "support.other.anchor.boundary.text.negative.tmregex"	, "match": "\\\\{2}Y"			},
+			]
+		},
+
+		/* —— comment ——————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"comment": {
+			"name": "comment.block.tmregex",
+
+			"begin"	: "[(][?]#",
+			"end"		: "[)]|(?=\"|$)",
+
+			"beginCaptures"	: { "0": { "name": "punctuation.definition.comment.begin.tmregex"	} },
+			"endCaptures"		: { "0": { "name": "punctuation.definition.comment.end.tmregex"		} },
+
+			"patterns": [
+				{ "name": "constant.character.escape.tmregex", "match": "(?<=[^\\\\](?:\\\\{4})*)\\\\{2}[)]" },
+				{ "include": "#json_escape"	},
 			]
 		},
 
