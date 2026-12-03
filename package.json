@@ -28,9 +28,10 @@
 			{
 				"language"	: "tmregex",
 				"scopeName"	: "source.tmregex",
+
 				"path": "./build/regex.tmLanguage.json",
 
-				"unbalancedBracketScopes": [ ]
+				"unbalancedBracketScopes": [ "constant.character.escape", "constant.character.string", "invalid.illegal" ]
 			},
 			{
 				"language"	: "tmlanguage",
@@ -38,6 +39,7 @@
 
 				"path": "./build/tmlanguage.tmLanguage.json",
 
+				"unbalancedBracketScopes": [ "constant.character.escape", "constant.character.string", "invalid.illegal" ],
 				"embeddedLanguages": { "meta.embedded.inline.regex.tmlanguage": "tmregex" }
 			}
 		]

@@ -20,11 +20,14 @@
 
 		"initial_context": {
 			"patterns": [
-				{ "include": "#escape"	},
-				{ "include": "#class"		},
-				{ "include": "#anchor"	},
-				{ "name": "constant.character.escape.NOT-IMPLEMENTED.tmregex", "match": "\\\\{2}(?:\\\\{2}|.)" }, // TEMP
+				{ "include": "#escape"			},
+				{ "include": "#class"				},
+				{ "include": "#anchor"			},
+				{ "include": "#backslash"		},
+				{ "name": "constant.character.escape.NOT-IMPLEMENTED.tmregex", "match": "\\\\{2}." }, // TEMP
 
+				{ "include": "#wildcard"		},
+				{ "include": "#set"					},
 				{ "include": "#alternation"	},
 				{ "include": "#group"				},
 			]
@@ -32,29 +35,82 @@
 
 		/* —— simple tokens ————————————————————————————————————————————————————————————————————————————————————————— */
 
-		"alternation": { "name": "keyword.operator.or.tmregex", "match": "[|]" },
+		"alternation"	: { "name": "keyword.operator.or.tmregex"											, "match": "[|]"	},
+		"wildcard"		: { "name": "constant.other.character-class.wildcard.tmregex"	, "match": "[.]"	},
 
 		/* —— escape ———————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"escape": {
 			"patterns": [
 				{ "name": "constant.character.escape.json.tmregex"				, "match": "\\\\[\"/bfnrt]"																	},
-				{ "name": "constant.character.escape.c.tmregex"						, "match": "\\\\{2}[atnvfre]"																},
+				{ "name": "constant.character.escape.c.tmregex"						, "match": "\\\\{2}(?:[atnvfre]|\\\\{2})"										},
 				{ "name": "constant.character.escape.hexadecimal.tmregex"	, "match": "\\\\{2}x\\h{1,2}"																}, // \xHH
 				{ "name": "constant.character.escape.hexadecimal.tmregex"	, "match": "\\\\{2}x[{](?:\\h{1,7}|[0-7]\\h{1,7})[}]"				}, // \x{7HHHHHHH}
 				{ "name": "constant.character.escape.octal.tmregex"				, "match": "\\\\{2}o[{](?:[0-7]{1,10}|[01][0-7]{1,10})[}]"	}, // \o{17777777777}
 				{ "name": "constant.character.escape.unicode.tmregex"			, "match": "\\\\{2}u\\h{1,4}"																}, // \uHHHH
-				{ "name":		 "string.unquoted.escape.bracket.tmregex"			, "match": "\\\\{2}[(){}\\[\\]]"														}, // \[
 			]
 		},
+
+		/* —— backslash ————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		/* —— class ————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"class": {
 			"patterns": [
-				{ "name": "constant.other.character-class.any.tmregex"			, "match": "[.]"							},
 				{ "name": "constant.other.character-class.tmregex"					, "match": "\\\\{2}[wsdhRO]"	}, // TODO: implement `\X`
 				{ "name": "constant.other.character-class.negative.tmregex"	, "match": "\\\\{2}[WSDH]"		},
+			]
+		},
+
+		/* —— set ——————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"set": {
+			"patterns": [
+				{
+					"name"				: "meta.set.negative.tmregex",
+					"contentName"	: "meta.contents.set.negative.tmregex",
+
+					"begin"	: "\\[\\^",
+					"end"		: "\\]|(?=\"|$)",
+
+					"captures": { "0": { "name": "punctuation.definition.set.negative.tmregex" } },
+					"patterns": [{ "include": "#set_context" }]
+				},
+				{
+					"name"				: "meta.set.tmregex",
+					"contentName"	: "meta.contents.set.tmregex",
+
+					"begin"	: "\\[",
+					"end"		: "\\]|(?=\"|$)",
+
+					"captures": { "0": { "name": "punctuation.definition.set.tmregex" } },
+					"patterns": [{ "include": "#set_context" }]
+				}
+			]
+		},
+
+		/* —— set_context ——————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"set_context": {
+			"patterns": [
+				{
+					"name": "support.range.tmregex",
+					"match": "(.)(-)([^\\]])", // TODO: implement accepting escapes on either side
+
+					"captures": {
+						"1": { "name": "constant.character.range.lhs.tmregex" },
+						"2": { "name": "punctuation.definition.range.tmregex" },
+						"3": { "name": "constant.character.range.rhs.tmregex" },
+					}
+				},
+
+				{ "name": "constant.character.string.tmregex"					, "match": "[(){}]" }, // avoids highlighting brackets in sets
+				{ "name": "punctuation.separator.intersection.tmregex", "match": "&&"			},
+
+				{ "include": "#set"				}, // oniguruma supports nested sets
+				{ "include": "#escape"		},
+				{ "include": "#class"			},
+				{ "include": "#backslash"	},
 			]
 		},
 
