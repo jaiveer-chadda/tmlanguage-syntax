@@ -13,7 +13,11 @@
 	//	this also defines the bracket pairs that are colourised by their nesting level
 	"brackets": [
 		[ "{"		, "}" ],
+	//[ "<"		, ">" ],
+
 		[ "["		, "]" ],
+		[ "[^"	, "]" ],
+
 		[ "("		, ")" ],
 	//[ "(?:"	, ")" ],
 	//[ "(?#"	, ")" ],
@@ -29,7 +33,7 @@
 	// defines the bracket pairs that are colourised by their nesting level if bracket pair colourisation is enabled
 	//	any brackets included here that are not included in brackets will be automatically included in brackets
 	"colorizedBracketPairs": [
-		[ "{", "}" ],
+	//[ "{", "}" ],
 		[ "[", "]" ],
 		[ "(", ")" ],
 	],
