@@ -19,7 +19,7 @@ function () {
 
     # convert `"$root"/source/···/tmLanguage.jsonc`
     #   to    `"$root"/build/···.tmLanguage.json`
-    json="${jsonc:h:h:h}/build/${jsonc:h:t}.${${jsonc:t}%c}"
+    json="$root/build/${jsonc:h:t}.${${jsonc:t}%c}"
 
     echo -nE - "$contents" >| "$json"
   }

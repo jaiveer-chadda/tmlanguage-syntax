@@ -1,15 +1,17 @@
 {
 	"name"				: "tmlanguage",
 	"displayName"	: "TextMate Grammar",
+
 	"description"	: "",
+
 	"version"			: "0.0.1",
 	"categories"	: [ "Programming Languages" ],
 
-	"engines": { "vscode": "^1.137.0" },
+	"engines"			: { "vscode": "^1.137.0" },
 
 	"contributes": {
 		"languages": [
-			{ "id": "tm-regex", "configuration": "./source/regex/language-configuration.json" },
+			{ "id": "tmregex", "configuration": "./source/regex/language-configuration.json" },
 			{
 				"comment": "note that the first alias here is used as the language's display name (the one shown on the bottom right)",
 
@@ -17,13 +19,14 @@
 				"aliases"				: [ "TextMate Grammar", "tmlanguage", "tmLanguage", "TextMate Language" ],
 				"extensions"		: [ "tmlanguage.json", "tmlanguage.jsonc" ],
 				"filenames"			: [ "tmlanguage.json", "tmlanguage.jsonc" ],
+
 				"configuration"	: "./source/tmlanguage/language-configuration.json"
 			}
 		],
 
 		"grammars": [
 			{
-				"language"	: "tm-regex",
+				"language"	: "tmregex",
 				"scopeName"	: "source.tmregex",
 				"path": "./build/regex.tmLanguage.json",
 
@@ -35,7 +38,7 @@
 
 				"path": "./build/tmlanguage.tmLanguage.json",
 
-				"embeddedLanguages": { "meta.embedded.inline.regex.tmlanguage": "tm-regex" }
+				"embeddedLanguages": { "meta.embedded.inline.regex.tmlanguage": "tmregex" }
 			}
 		]
 	}
