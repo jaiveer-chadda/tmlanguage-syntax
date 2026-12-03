@@ -44,9 +44,10 @@
 			"endCaptures"		: { "0": { "name": "punctuation.definition.object.end.tmlanguage"		} },
 
 			"patterns": [
-				{ "include": "#regex_pair"	},
-				{ "include": "#object_key"	},
-				{ "include": "#comments"		},
+				{ "include": "#regex_pair"		},
+				{ "include": "#comment_pair"	},
+				{ "include": "#object_key"		},
+				{ "include": "#comments"			},
 
 				{
 					"name": "meta.structure.object.value.tmlanguage",
@@ -82,6 +83,55 @@
 		},
 
 		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+		/* —— comment_pair —————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"comment_pair": {
+			"name": "comment.block.key-value.tmlanguage",
+
+			// FIXME: rework this line so that it doesn't need		 `(?=[ \t]*:[ \t]*\")`
+			"begin"	: "(\")(comment(?:[-._]?\\d+(?:[-.]\\d+)?)?)(\")(?=[ \t]*:[ \t]*\")",
+			"end"		: "(,)|(?=[}])",
+
+			"beginCaptures": {
+				"0": { "name": "punctuation.definition.comment.key.tmlanguage"				},
+				"1": { "name": "punctuation.definition.comment.key.begin.tmlanguage"	},
+				"2": { "name": "punctuation.definition.comment.key.name.tmlanguage"		},
+				"3": { "name": "punctuation.definition.comment.key.end.tmlanguage"		},
+			},
+
+			"endCaptures": { "1": { "name": "punctuation.separator.object.pair.tmlanguage" } },
+
+			"patterns": [
+				{ "include": "#comments" },
+				{
+					"name": "punctuation.definition.comment.value.tmlanguage",
+
+					"begin"	: ":",
+					"end"		: "(?=[,}])",
+
+					"beginCaptures": { "0": { "name": "punctuation.separator.comment.key-value.tmlanguage" } },
+
+					"patterns": [
+						{ "include": "#comments" },
+						{
+							"name": "comment.block.value.tmlanguage",
+
+							"begin"	: "\"",
+							"end"		: "\"",
+
+							"beginCaptures"	: { "0": { "name": "punctuation.definition.comment.value.begin.tmlanguage"	} },
+							"endCaptures"		: { "0": { "name": "punctuation.definition.comment.value.end.tmlanguage"		} },
+
+							"patterns": [{ "include": "#string_escape" }]
+						},
+						{ "name": "invalid.illegal.expected-object-separator.tmlanguage", "match": "[^\\s,}]" }
+					]
+				},
+				{ "name": "invalid.illegal.expected-object-separator.tmlanguage", "match": "[^\\s,}]" }
+			]
+		},
+
+		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 		/* —— regex_pair ———————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"regex_pair": {
@@ -104,7 +154,7 @@
 					"name": "meta.structure.object.value.regex.tmlanguage",
 
 					"begin"	: ":",
-					"end"		: "(?=,|})",
+					"end"		: "(?=[,}])",
 
 					"beginCaptures": { "0": { "name": "punctuation.separator.object.key-value.tmlanguage" } },
 
