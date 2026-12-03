@@ -16,16 +16,23 @@
 
 	"repository": {
 
-		/* —— value ————————————————————————————————————————————————————————————————————————————————————————————————— */
+		/* —— initial_context ——————————————————————————————————————————————————————————————————————————————————————— */
 
 		"initial_context": {
 			"patterns": [
 				{ "include": "#escape"	},
 				{ "include": "#class"		},
+				{ "include": "#anchor"	},
 				{ "name": "constant.character.escape.NOT-IMPLEMENTED.tmregex", "match": "\\\\{2}(?:\\\\{2}|.)" }, // TEMP
-				{ "include": "#group"		},
+
+				{ "include": "#alternation"	},
+				{ "include": "#group"				},
 			]
 		},
+
+		/* —— simple tokens ————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"alternation": { "name": "keyword.operator.or.tmregex", "match": "[|]" },
 
 		/* —— escape ———————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -37,6 +44,7 @@
 				{ "name": "constant.character.escape.hexadecimal.tmregex"	, "match": "\\\\{2}x[{](?:\\h{1,7}|[0-7]\\h{1,7})[}]"				}, // \x{7HHHHHHH}
 				{ "name": "constant.character.escape.octal.tmregex"				, "match": "\\\\{2}o[{](?:[0-7]{1,10}|[01][0-7]{1,10})[}]"	}, // \o{17777777777}
 				{ "name": "constant.character.escape.unicode.tmregex"			, "match": "\\\\{2}u\\h{1,4}"																}, // \uHHHH
+				{ "name":		 "string.unquoted.escape.bracket.tmregex"			, "match": "\\\\{2}[(){}\\[\\]]"														}, // \[
 			]
 		},
 
@@ -50,18 +58,39 @@
 			]
 		},
 
+		/* —— anchor ———————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"anchor": {
+			"patterns": [
+				{ "name": "support.other.anchor.line.begin.tmregex"							, "match": "\\^"			},
+				{ "name": "support.other.anchor.line.end.tmregex"								, "match": "[$]"			},
+
+				{ "name": "support.other.anchor.string.begin.tmregex"						, "match": "\\\\A"		},
+				{ "name": "support.other.anchor.string.end.tmregex"							, "match": "\\\\[Zz]"	},
+
+				{ "name": "support.other.anchor.search.begin.tmregex"						, "match": "\\\\G"		},
+				{ "name": "support.other.anchor.keep.tmregex"										, "match": "\\\\K"		},
+
+				{ "name": "support.other.anchor.boundary.word.tmregex"					, "match": "\\\\b"		},
+				{ "name": "support.other.anchor.boundary.word.negative.tmregex"	, "match": "\\\\B"		},
+
+				{ "name": "support.other.anchor.boundary.text.tmregex"					, "match": "\\\\y"		},
+				{ "name": "support.other.anchor.boundary.text.negative.tmregex"	, "match": "\\\\Y"		},
+			]
+		},
+
 		/* —— group ————————————————————————————————————————————————————————————————————————————————————————————————— */
 
 		"group": {
-			"patterns":
-			[ {	"begin": "[(][?]<="	, "end": "[)]", "name": "meta.group.lookbehind.positive.tmregex", "captures": { "0": { "name": "punctuation.definition.group.lookbehind.positive.tmregex"	} }, "patterns": [{ "include": "#initial_context" }]
-			},{ "begin": "[(][?]<!"	, "end": "[)]", "name": "meta.group.lookbehind.negative.tmregex", "captures": { "0": { "name": "punctuation.definition.group.lookbehind.negative.tmregex"	} }, "patterns": [{ "include": "#initial_context" }]
-			},{ "begin": "[(][?]="	, "end": "[)]", "name": "meta.group.lookahead.positive.tmregex"	, "captures": { "0": { "name": "punctuation.definition.group.lookahead.positive.tmregex"	} }, "patterns": [{ "include": "#initial_context" }]
-			},{ "begin": "[(][?]!"	, "end": "[)]", "name": "meta.group.lookahead.negative.tmregex"	, "captures": { "0": { "name": "punctuation.definition.group.lookahead.negative.tmregex"	} }, "patterns": [{ "include": "#initial_context" }]
-			},{ "begin": "[(][?]:"	, "end": "[)]", "name": "meta.group.non-capturing.tmregex"			, "captures": { "0": { "name": "punctuation.definition.group.non-capturing.tmregex"				} }, "patterns": [{ "include": "#initial_context" }]
-			},{ "begin": "[(]>"			, "end": "[)]", "name": "meta.group.atomic.tmregex"							, "captures": { "0": { "name": "punctuation.definition.group.atomic.tmregex"							} }, "patterns": [{ "include": "#initial_context" }]
-			},{ "begin": "[(]"			, "end": "[)]", "name": "meta.group.capturing.tmregex"					, "captures": { "0": { "name": "punctuation.definition.group.capturing.tmregex"						} }, "patterns": [{ "include": "#initial_context" }]
-			} ]
+			"patterns": [
+				{	"begin": "[(][?]<="	, "end": "[)]", "name": "meta.group.lookbehind.positive.tmregex", "captures": { "0": { "name": "punctuation.definition.group.lookbehind.positive.tmregex"	} }, "patterns": [{ "include": "#initial_context" }] },
+				{ "begin": "[(][?]<!"	, "end": "[)]", "name": "meta.group.lookbehind.negative.tmregex", "captures": { "0": { "name": "punctuation.definition.group.lookbehind.negative.tmregex"	} }, "patterns": [{ "include": "#initial_context" }] },
+				{ "begin": "[(][?]="	, "end": "[)]", "name": "meta.group.lookahead.positive.tmregex"	, "captures": { "0": { "name": "punctuation.definition.group.lookahead.positive.tmregex"	} }, "patterns": [{ "include": "#initial_context" }] },
+				{ "begin": "[(][?]!"	, "end": "[)]", "name": "meta.group.lookahead.negative.tmregex"	, "captures": { "0": { "name": "punctuation.definition.group.lookahead.negative.tmregex"	} }, "patterns": [{ "include": "#initial_context" }] },
+				{ "begin": "[(][?]:"	, "end": "[)]", "name": "meta.group.non-capturing.tmregex"			, "captures": { "0": { "name": "punctuation.definition.group.non-capturing.tmregex"				} }, "patterns": [{ "include": "#initial_context" }] },
+				{ "begin": "[(]>"			, "end": "[)]", "name": "meta.group.atomic.tmregex"							, "captures": { "0": { "name": "punctuation.definition.group.atomic.tmregex"							} }, "patterns": [{ "include": "#initial_context" }] },
+				{ "begin": "[(]"			, "end": "[)]", "name": "meta.group.capturing.tmregex"					, "captures": { "0": { "name": "punctuation.definition.group.capturing.tmregex"						} }, "patterns": [{ "include": "#initial_context" }] },
+			]
 		},
 
 		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
