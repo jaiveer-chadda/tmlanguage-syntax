@@ -125,7 +125,7 @@
 			"contentName"	: "meta.embedded.inline.regex.tmlanguage",
 
 			"begin"	: "\"",
-			"end"		: "(?<=[^\\\\](?:\\\\{2})*)\"",
+			"end"		: "(?<=[^\\\\](?:\\\\{2})*)\"|(?=$)",
 
 			"beginCaptures"	: { "0": { "name": "punctuation.definition.string.begin.regex.tmlanguage" } },
 			"endCaptures"		: { "0": { "name": "punctuation.definition.string.end.regex.tmlanguage" } },
@@ -191,6 +191,10 @@
 				{
 					"name": "invalid.illegal.unrecognized-string-escape.tmlanguage",
 					"match": "\\\\."
+				},
+				{ // for some reason the delete (0x7F) character is allowed in regex strings
+					"name": "invalid.illegal.control-character.tmlanguage",
+					"match": "[\u0000-\u001F]"
 				}
 			]
 		},

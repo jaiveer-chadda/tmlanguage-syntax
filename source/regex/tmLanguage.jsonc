@@ -47,13 +47,14 @@
 
 		// don't touch any of the escape sequences - they work!
 
-		"json_escape": {
+		"json_escape": { // this rule should be visible to every part of the grammar - no matter where the text appears
 			"patterns": [
 				// this is just a generic escape - it allows for the escaping of regex syntax (e.g. brackets)
 				{ "name": "constant.character.escape.json.double.tmregex"				, "match": "\\\\{2}(\\\\[\"/bfnrt\\\\]|.)"	},
 				{ "name": "constant.character.escape.json.tmregex"							, "match": "\\\\[\"/bfnrt\\\\]"							},
 				{ "name": "constant.character.escape.json.unicode.tmregex"			, "match": "\\\\u\\h{4}"										},
 				{ "name": "invalid.illegal.unrecognized-escape.json.tmlanguage"	, "match": "\\\\[^\"\\\\/bfnrt]"						},
+				{ "name": "invalid.illegal.control-character.tmlanguage"				, "match": "[\u0000-\u001F]"								},
 			] 
 		},
 
