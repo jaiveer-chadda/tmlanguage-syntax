@@ -1,5 +1,5 @@
-// tmlanguage.tmLanguage.jsonc
-// ~/Desktop/CS/VS_Code/grammars/tmlanguage-syntax/source/tmlanguage.tmLanguage.jsonc
+// tmLanguage.jsonc
+// ~/Desktop/CS/VS_Code/grammars/tmlanguage-syntax/source/tmlanguage/tmLanguage.jsonc
 
 /* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -120,18 +120,6 @@
 
 		/* —— regex_string —————————————————————————————————————————————————————————————————————————————————————————— */
 
-		// "regex_string": {
-		// 	"name": "string.quoted.double.regex.tmlanguage",
-		//
-		// 	"begin"	: "\"",
-		// 	"end"		: "\"",
-		//
-		// 	"beginCaptures"	: { "0": { "name": "punctuation.definition.string.begin.regex.tmlanguage"	} },
-		// 	"endCaptures"		: { "0": { "name": "punctuation.definition.string.end.regex.tmlanguage"		} },
-		//
-		// 	"patterns": [{ "include": "#regex_context" }]
-		// },
-
 		"regex_string": {
 			"name": "string.quoted.double.regex.tmlanguage",
 
@@ -139,9 +127,9 @@
 
 			"captures": {
 				"1": { "name": "punctuation.definition.string.begin.regex.tmlanguage"	},
-				"2": { "patterns": [{ "include": "#regex_context" }]									},
+				"2": { "name": "meta.embedded.inline.regex.tmlanguage"								},
 				"3": { "name": "punctuation.definition.string.end.regex.tmlanguage"		},
-			},
+			}
 		},
 
 		/* —— regex_context ————————————————————————————————————————————————————————————————————————————————————————— */

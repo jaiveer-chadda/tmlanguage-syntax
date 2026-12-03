@@ -1,10 +1,10 @@
+// language-configuration.json
+// ~/Desktop/CS/VS_Code/grammars/tmlanguage-syntax/source/regex/language-configuration.json
+
 {
 	/* —— comments ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 
-	"comments": {
-		"lineComment"	: { "comment": "//", "noIndent": false },
-		"blockComment": [ "/*", "*/" ]
-	},
+	"comments": { "blockComment": [ "(?#", ")" ] },
 
 	/* —— brackets ——————————————————————————————————————————————————————————————————————————————————————————————————— */
 
@@ -12,9 +12,16 @@
 	// when bracket pair colourisation is enabled and `colorizedBracketPairs` is not defined,
 	//	this also defines the bracket pairs that are colourised by their nesting level
 	"brackets": [
-		[ "{", "}" ],
-		[ "[", "]" ],
-		[ "(", ")" ],
+		[ "{"		, "}" ],
+		[ "["		, "]" ],
+		[ "("		, ")" ],
+	//[ "(?:"	, ")" ],
+	//[ "(?#"	, ")" ],
+	//[ "(?>"	, ")" ],
+	//[ "(?="	, ")" ],
+	//[ "(?!"	, ")" ],
+	//[ "(?<=", ")" ],
+	//[ "(?<!", ")" ],
 	],
 
 	/* —— colorizedBracketPairs —————————————————————————————————————————————————————————————————————————————————————— */
@@ -31,12 +38,10 @@
 
 	// defines the bracket pairs - when a opening bracket is entered, the closing bracket is inserted automatically
 	"autoClosingPairs": [
-		{ "open": "{", "close": "}"													},
-		{ "open": "[", "close": "]"													},
-		{ "open": "(", "close": ")"													},
-		{ "open": "'", "close": "'"													},
-		{ "open":"\"", "close":"\"", "notIn": [ "comment" ]	},
-		{ "open": "`", "close": "`", "notIn": [ "comment" ]	},
+		{ "open": "{", "close": "}" },
+		{ "open": "[", "close": "]" },
+		{ "open": "(", "close": ")" },
+		{ "open": "<", "close": ">" },
 	],
 
 	/* —— surroundingPairs ——————————————————————————————————————————————————————————————————————————————————————————— */
@@ -49,86 +54,12 @@
 		[ "\"","\"" ],
 		[ "'"	, "'"	],
 		[ "`"	, "`"	],
+		[ "<"	, ">"	],
 	],
 
 	/* —— wordPattern ———————————————————————————————————————————————————————————————————————————————————————————————— */
 
 	// "wordPattern": "",
-
-	/* —— indentationRules ——————————————————————————————————————————————————————————————————————————————————————————— */
-
-	// the language's indentation settings
-	"indentationRules": {
-		/*
-		(
-			\\{+
-			(?=
-				(
-					(
-						\\\\.
-						|
-						[^\"\\\\]
-					)*
-					\"
-					(
-						\\\\.
-						|
-						[^\"\\\\]
-					)*
-					\"
-				)*
-				[^\"}]*
-			)$
-		)
-		|
-		(
-			\\[+
-			(?=
-				(
-					(
-						\\\\.
-						|
-						[^\"\\\\]
-					)*
-					\"
-					(
-						\\\\.
-						|
-						[^\"\\\\]
-					)*
-					\"
-				)*
-				[^\"\\]]*
-			)$
-		)
-		*/
-		"increaseIndentPattern":
-			"({+(?=((\\\\.|[^\"\\\\])*\"(\\\\.|[^\"\\\\])*\")*[^\"}]*)$)|(\\[+(?=((\\\\.|[^\"\\\\])*\"(\\\\.|[^\"\\\\])*\")*[^\"\\]]*)$)",
-		"decreaseIndentPattern": "^\\s*[}\\]],?\\s*$",
-
-		// "indentNextLinePattern": ""
-		// "unIndentedLinePattern": ""
-	},
-
-	/* —— folding ———————————————————————————————————————————————————————————————————————————————————————————————————— */
-
-	// language specific folding markers such as `#region` and `#endregion`
-	//	the start and end regexes will be tested against the contents of all lines and must be designed efficiently
-	"folding": {
-		"markers": {
-			"start"	: "^\\s*//\\s*#?region\\b",
-			"end"		: "^\\s*//\\s*#?endregion\\b"
-		}
-	},
-
-	/* —— onEnterRules ——————————————————————————————————————————————————————————————————————————————————————————————— */
-
-	"onEnterRules": [{
-		"beforeText": "^\\s*//\\s*\\S|\\s//\\s+\\S",
-		"afterText"	: "^(?!\\s*$)",
-
-		"action": { "appendText": "// ", "indent": "none" }
-	}],
 
 	/* ——————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
 }

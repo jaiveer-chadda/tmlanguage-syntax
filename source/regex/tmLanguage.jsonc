@@ -1,0 +1,47 @@
+// tmLanguage.jsonc
+// ~/Desktop/CS/VS_Code/grammars/tmlanguage-syntax/source/regex/tmLanguage.jsonc
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+{
+	// the schema for this file is the following schema, with comments & trailing commas enabled
+	"_$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+
+	"name": "TextMate Regex",
+
+	"scopeName": "source.tmregex",
+	"patterns": [{ "include": "#initial_context" }],
+
+	/* ——————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+	"repository": {
+
+		/* —— value ————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+		"initial_context": {
+			"patterns": [
+				{ "include": "#group"	},
+			]
+		},
+
+		/* —— group ————————————————————————————————————————————————————————————————————————————————————————————————— */
+		
+		"group": {
+			"name": "meta.group.capturing.regex",
+
+			"begin"	: "[(]",
+			"end"		: "[)]",
+
+			"captures": { "0": { "name": "punctuation.definition.group.capturing.regex" } },
+
+			"patterns": [{ "include": "#initial_context" }]
+		}
+		
+		/* —————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+	}
+ } 
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————————————————————————— */
+
+// spell:ignore bfnrt
+// spell:ignoreRegexp /\[(?:\\.|[^\n\[\]\\])*\]/g

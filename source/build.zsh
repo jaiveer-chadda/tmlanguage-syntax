@@ -1,19 +1,26 @@
 #!/usr/bin/env zsh
 
 function () {
-  # the project root (i.e. `$CS/VS_Code/grammars/tmlanguage-syntax`)
-  local -r root="${${(%):-%x}:a:h:h}"
   local -r NL=$'\n' HT=$'\t'
 
-  local -r jsonc_file="$root/source/tmlanguage.tmLanguage.jsonc"
-  local -r  json_file="$root/build/tmlanguage.tmLanguage.json"
+  # the project root (i.e. `$CS/VS_Code/grammars/tmlanguage-syntax`)
+  local -r root="${${(%):-%x}:a:h:h}"
 
-  local output_file=  # remove all comments and trailing commas
-  output_file="$( npx strip-json-comments-cli "$jsonc_file" )" || return $?
+  local -ra jsonc_files=( "$root"/source/*/tmLanguage.jsonc )
 
-  # remove trailing spaces & excess newlines
-  output_file="${(*)output_file//[ $HT]##($NL|(#e))/$NL}"
-  output_file="${(*)output_file//$NL(#c3,)/$NL$NL}"
+  local jsonc json contents
+  for jsonc in "${(@)jsonc_files}"; {
+    # remove all comments and trailing commas
+    contents="$( npx strip-json-comments-cli "$jsonc" )" || return $?
 
-  echo -nE - "$output_file" >| "$json_file"
+    # remove trailing spaces & excess newlines
+    contents="${(*)contents//[ $HT]##($NL|(#e))/$NL}"
+    contents="${(*)${(*)contents//$NL(#c3,)/$NL$NL}/#$NL##}"
+
+    # convert `"$root"/source/···/tmLanguage.jsonc`
+    #   to    `"$root"/build/···.tmLanguage.json`
+    json="${jsonc:h:h:h}/build/${jsonc:h:t}.${${jsonc:t}%c}"
+
+    echo -nE - "$contents" >| "$json"
+  }
 }
