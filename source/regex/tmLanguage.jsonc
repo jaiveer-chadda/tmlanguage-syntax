@@ -116,20 +116,20 @@
 
 		"anchor": {
 			"patterns": [
-				{ "name": "support.other.anchor.line.begin.tmregex"							, "match": "\\^"			},
-				{ "name": "support.other.anchor.line.end.tmregex"								, "match": "[$]"			},
+				{ "name": "support.other.anchor.line.begin.tmregex"							, "match": "\\^"					},
+				{ "name": "support.other.anchor.line.end.tmregex"								, "match": "[$]"					},
 
-				{ "name": "support.other.anchor.string.begin.tmregex"						, "match": "\\\\A"		},
-				{ "name": "support.other.anchor.string.end.tmregex"							, "match": "\\\\[Zz]"	},
+				{ "name": "support.other.anchor.string.begin.tmregex"						, "match": "\\\\{2}A"			},
+				{ "name": "support.other.anchor.string.end.tmregex"							, "match": "\\\\{2}[Zz]"	},
 
-				{ "name": "support.other.anchor.search.begin.tmregex"						, "match": "\\\\G"		},
-				{ "name": "support.other.anchor.keep.tmregex"										, "match": "\\\\K"		},
+				{ "name": "support.other.anchor.search.begin.tmregex"						, "match": "\\\\{2}G"			},
+				{ "name": "support.other.anchor.keep.tmregex"										, "match": "\\\\{2}K"			},
 
-				{ "name": "support.other.anchor.boundary.word.tmregex"					, "match": "\\\\b"		},
-				{ "name": "support.other.anchor.boundary.word.negative.tmregex"	, "match": "\\\\B"		},
+				{ "name": "support.other.anchor.boundary.word.tmregex"					, "match": "\\\\{2}b"			},
+				{ "name": "support.other.anchor.boundary.word.negative.tmregex"	, "match": "\\\\{2}B"			},
 
-				{ "name": "support.other.anchor.boundary.text.tmregex"					, "match": "\\\\y"		},
-				{ "name": "support.other.anchor.boundary.text.negative.tmregex"	, "match": "\\\\Y"		},
+				{ "name": "support.other.anchor.boundary.text.tmregex"					, "match": "\\\\{2}y"			},
+				{ "name": "support.other.anchor.boundary.text.negative.tmregex"	, "match": "\\\\{2}Y"			},
 			]
 		},
 
